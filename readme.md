@@ -1,4 +1,10 @@
-# USB Mini Keyboard with CH552G
+# USB Mini Keyboard with CH552G (For 6 keys + 1 knob layout)
+Huge thanks to eccherda for working on the [original repo](https://github.com/eccherda/ch552g_mini_keyboard)!
+
+## About this fork
+- Changed the code to support 6 keys + 1 knob layout
+
+---
 
 ## Introduction
 This project began with the purchase of a compact USB keyboard with three keys from AliExpress, seemingly without any specific purpose in mind. The original software required for this keyboard was provided as a .exe file, which I downloaded from a Google Drive repository. However, since I don't have access to a Windows PC to test it, I'm quite certain that most antivirus software would not approve of it.
@@ -38,13 +44,27 @@ This firmware uses the Arduino platform to simplify the build process. I built i
    - In Tools, select upload method: USB.
    - In Tools, select USB Setting: USER CODE w/148B USB RAM.
 4. Compile the project.
+
+### How to flash firmware
+Warning: *Original firmware will be completely lost!*
+
+#### MacOS
 5. Set the keyboard in bootloader mode (see below).
-6. Flash the project. (*Original firmware will be completed lost*)
+6. Flash the project in the Arduino IDE.
+
+#### Windows
+5. Install CH372DRV driver and WCHISPTool from the official WCH site: [https://www.wch-ic.com/downloads/CH372DRV_EXE.html] [https://www.wch-ic.com/downloads/WCHISPTool_Setup_exe.html]
+6. Open WCHISPTool and select Chip series 55x, then model 552.
+7. Select the compiled `.ino.hex` file on the Object File1 row.
+8. Set the keyboard in bootloader mode (see below).
+9. Click the Download button.
+
 
 ## Setting up the Keyboard in Bootloader Mode
 
 To enter bootloader mode, CH552G require connect pin P3.6 to vcc with a 10K pull-up resistor. To do this:
 - Short the R12 on the bottom of the board and connect the board to your PC.
+- If it doesn't work, connect pin 3 to GND while also connecting pin P3.6 to vcc.
   ![Short](img/short.jpeg?raw=true)
 - You can now proceed to flash the firmware.
 - Once the firmware is successfully flashed, to *return to bootloader mode, reconnect the USB interface while either pressing the encoder button or in running mode simultaneously press all the buttons*.
@@ -56,6 +76,9 @@ To enter bootloader mode, CH552G require connect pin P3.6 to vcc with a 10K pull
     NEO_writeHue(0, NEO_CYAN, NEO_BRIGHT_KEYS); // set led1 to cyan
     NEO_writeHue(1, NEO_BLUE, NEO_BRIGHT_KEYS); // set led2 to blue
     NEO_writeHue(2, NEO_MAG, NEO_BRIGHT_KEYS); //  set led3 to magenta
+    NEO_writeHue(3, NEO_RED, NEO_BRIGHT_KEYS); // set led4 to red
+    NEO_writeHue(4, NEO_YEL, NEO_BRIGHT_KEYS); // set led5 to yellow
+    NEO_writeHue(5, NEO_GREEN, NEO_BRIGHT_KEYS); //  set led6 to green
     NEO_update();                              // update pixels
     BOOT_now();     // jump to bootloader
   }
@@ -73,327 +96,37 @@ On configurtion is possible to send keyboard or mous event and setup automatic c
 
 ![Menu](img/key_menu.gif?raw=true)
 
-Current configuration
-```C
-const keyboard_configuration_t configurations[NUM_CONFIGURATION] = {
-    {
-        .button = { // Configuration copy paste keyboard
-            [BTN_1] = {
-                .type = BUTTON_SEQUENCE,
-                .function.sequence = {
-                    .sequence = {KEY_LEFT_CTRL, 'c'}, // ctrl + c
-                    .length = 2,            // Lengh of sequence
-                    .delay = 0             // no delay
-                }
-            },
-            [BTN_2] = {
-                .type = BUTTON_SEQUENCE,
-                .function.sequence = {
-                    .sequence = {KEY_LEFT_CTRL, 'v'}, // ctrl + v
-                    .length = 2,            // Lengh of sequence
-                    .delay = 0             // no delay
-                }
-            },
-            [BTN_3] = {
-                .type = BUTTON_SEQUENCE,
-                .function.sequence = {
-                    .sequence = {KEY_LEFT_CTRL, 'z'}, // ctrl + z
-                    .length = 2,            // Lengh of sequence
-                    .delay = 0             // no delay
-                }
-            },
-            [ENC_CW] = { // scroll up
-                .type = BUTTON_MOUSE,
-                .function.mouse = {
-                    .mouse_event_sequence = {
-                        {
-                            .type = SCROLL_DOWN,
-                            .value = 2
-                        }
-                    },
-                    .length = 1,
-                    .delay = 0,
-                    .keypress = 0 // Valore della pressione del tasto del mouse
-                }
-            },
-            [ENC_CCW] = {   // scroll down
-                .type = BUTTON_MOUSE,
-                .function.mouse = {
-                    .mouse_event_sequence = {
-                        {
-                            .type = SCROLL_UP,
-                            .value = 2
-                        }
-                    },
-                    .length = 1,
-                    .delay = 0,
-                    .keypress = 0 // Valore della pressione del tasto del mouse
-                }
-            },
-            [BTN_ENC] = {
-                .type = BUTTON_FUNCTION,
-                .function.functionPointer = keyboard_press_enc,
-            },
-        }
-    },
-    {   // Configuration photoshop
-        .button = { // 
-            [BTN_1] = {
-                .type = BUTTON_SEQUENCE,
-                .function.sequence = {
-                    .sequence = {'e'}, // e
-                    .length = 1,            // Lengh of sequence
-                    .delay = 0             // no delay
-                }
-            },
-            [BTN_2] = {
-                .type = BUTTON_SEQUENCE,
-                .function.sequence = {
-                    .sequence = {'s'}, // s
-                    .length = 1,            // Lengh of sequence
-                    .delay = 0             // no delay
-                }
-            },
-            [BTN_3] = {
-                .type = BUTTON_MOUSE,
-                .function.mouse = {
-                    .mouse_event_sequence = {
-                        {
-                            .type = LEFT_CLICK,
-                            .value = 1
-                        }
-                    },
-                    .length = 1,
-                    .delay = 0,
-                    .keypress = KEY_LEFT_ALT // Valore della pressione del tasto del mouse
-                }
-            },
-            [ENC_CW] = {
-                .type = BUTTON_MOUSE,
-                .function.mouse = {
-                    .mouse_event_sequence = {
-                        {
-                            .type = SCROLL_UP,
-                            .value = 1
-                        }
-                    },
-                    .length = 1,
-                    .delay = 0,
-                    .keypress = KEY_LEFT_ALT // Valore della pressione del tasto del mouse
-                }
-            },
-            [ENC_CCW] = {
-                .type = BUTTON_MOUSE,
-                .function.mouse = {
-                    .mouse_event_sequence = {
-                        {
-                            .type = SCROLL_DOWN,
-                            .value = 1
-                        }
-                    },
-                    .length = 1,
-                    .delay = 0,
-                    .keypress = KEY_LEFT_ALT // Valore della pressione del tasto del mouse
-                }
-            },
-            [BTN_ENC] = {
-                .type = BUTTON_FUNCTION,
-                .function.functionPointer = keyboard_press_enc,
-            },
-        }
-    },
-    {   // Configuration game
-        .button = { // 
-            [BTN_1] = {
-                .type = BUTTON_SEQUENCE,
-                .function.sequence = {
-                    .sequence = {'a','a','a','a'}, // multi a
-                    .length = 4,            // Lengh of sequence
-                    .delay = 50             // no delay
-                }
-            },
-            [BTN_2] = {
-                .type = BUTTON_SEQUENCE,
-                .function.sequence = {
-                    .sequence = {'b','b','b','b','b','b','b','b'}, // multi b
-                    .length = 8,            // Lengh of sequence
-                    .delay = 50             // no delay
-                }
-            },
-            [BTN_3] = {
-                .type = BUTTON_MOUSE,
-                .function.mouse = { //multi click
-                    .mouse_event_sequence = {
-                        {
-                            .type = LEFT_CLICK,
-                            .value = 1
-                        },
-                        {
-                            .type = LEFT_CLICK,
-                            .value = 1
-                        },
-                        {
-                            .type = LEFT_CLICK,
-                            .value = 1
-                        },
-                        {
-                            .type = LEFT_CLICK,
-                            .value = 1
-                        },
-                        {
-                            .type = LEFT_CLICK,
-                            .value = 1
-                        }
-                    },
-                    .length = 5,
-                    .delay = 0,
-                    .keypress = KEY_LEFT_ALT // Valore della pressione del tasto del mouse
-                }
-            },
-            [ENC_CW] = {
-                .type = BUTTON_MOUSE,
-                .function.mouse = {
-                    .mouse_event_sequence = {
-                        {
-                            .type = SCROLL_UP,
-                            .value = 1
-                        }
-                    },
-                    .length = 1,
-                    .delay = 0,
-                    .keypress = KEY_LEFT_ALT // Valore della pressione del tasto del mouse
-                }
-            },
-            [ENC_CCW] = {
-                .type = BUTTON_MOUSE,
-                .function.mouse = {
-                    .mouse_event_sequence = {
-                        {
-                            .type = SCROLL_DOWN,
-                            .value = 1
-                        }
-                    },
-                    .length = 1,
-                    .delay = 0,
-                    .keypress = KEY_LEFT_ALT // Valore della pressione del tasto del mouse
-                }
-            },
-            [BTN_ENC] = {
-                .type = BUTTON_FUNCTION,
-                .function.functionPointer = keyboard_press_enc,
-            },
-        }
-    },
-    {   // Automatic keyboard
-        .button = { // 
-            [BTN_1] = {
-                .type = BUTTON_AUTO_KEYBOARD,
-                .function.sequence = {
-                    .sequence = {'#', 'i', 'n', 'c', 'l', 'u', 'd', 'e', ' ', '<', 's', 't', 'd', 'i', 'o', '.', 'h', '>', '\n', '\n', 'i', 'n', 't', ' ', 'm', 'a', 'i', 'n', '(', ')', '\n', '{', '\n', ' ', ' ', ' ', 'p', 'r', 'i', 'n', 't', 'f', '(', '"', 'H', 'e', 'l', 'l', 'o', ' ', 'W', 'o', 'r', 'l', 'd', '"', ')', ';', '\n', '\n', ' ', ' ', ' ', 'r', 'e', 't', 'u', 'r', 'n', ' ', '0', ';', '\n', '}', '\n'}, // multi a
-                    .length = 73,            // Lengh of sequence
-                    .delay = 50             // no delay
-                }
-            },
-            [BTN_2] = {
-                .type = BUTTON_AUTO_MOUSE,
-                .function.mouse = { //multi click
-                    .mouse_event_sequence = {
-                        {
-                            .type = UP,
-                            .value = 40
-                        },
-                        {
-                            .type = RIGH,
-                            .value = 40
-                        },
-                        {
-                            .type = DOWN,
-                            .value = 40
-                        },
-                        {
-                            .type = LEFT,
-                            .value = 40
-                        }
-                    },
-                    .length = 4,
-                    .delay = 50,
-                    .keypress = 0 // Valore della pressione del tasto del mouse
-                }
-            },
-            [BTN_3] = {
-                .type = BUTTON_NULL,
-            },
-            [ENC_CW] = {
-                .type = BUTTON_MOUSE,
-                .function.mouse = {
-                    .mouse_event_sequence = {
-                        {
-                            .type = SCROLL_UP,
-                            .value = 1
-                        }
-                    },
-                    .length = 1,
-                    .delay = 0,
-                    .keypress = 0 // Valore della pressione del tasto del mouse
-                }
-            },
-            [ENC_CCW] = {
-                .type = BUTTON_MOUSE,
-                .function.mouse = {
-                    .mouse_event_sequence = {
-                        {
-                            .type = SCROLL_DOWN,
-                            .value = 1
-                        }
-                    },
-                    .length = 1,
-                    .delay = 0,
-                    .keypress = 0 // Valore della pressione del tasto del mouse
-                }
-            },
-            [BTN_ENC] = {
-                .type = BUTTON_FUNCTION,
-                .function.functionPointer = keyboard_press_enc,
-            },
-        }
-    },
-    {   //Menu configuration
-        .button = { // Configurtion copy paste keyboard
-            [BTN_1] = {
-                .type = BUTTON_NULL,
-            },
-            [BTN_2] = {
-                .type = BUTTON_NULL,
-            },
-            [BTN_3] = {
-                .type = BUTTON_NULL,
-            },
-            [ENC_CW] = {
-                .type = BUTTON_FUNCTION,
-                .function.functionPointer = button_menu_up,
-            },
-            [ENC_CCW] = {
-                .type = BUTTON_FUNCTION,
-                .function.functionPointer = button_menu_down,
-            },
-            [BTN_ENC] = {
-                .type = BUTTON_FUNCTION,
-                .function.functionPointer = keyboard_press_enc,
-            },
-        }
-    },
-};
-```
+## Current configuration
+### Configuration 1
+| Keys | | | Encoder |
+| - | - | - | - |
+| (U1) `ctrl+z` | (U2) `ctrl+y` | (U3) `ctrl+a` | (CW) `alt+tab` |
+| (U4) `ctrl+v` | (U5) `ctrl+c` | (U6) `ctrl+x` | (CCW) `alt+shift+tab` |
+
+### Configuration 2
+| Keys | | | Encoder |
+| - | - | - | - |
+| (U1) `ctrl+z` | (U2) `ctrl+y` | (U3) `ctrl+shift+b` | (CW) `scroll down` |
+| (U4) `p` | (U5) `page down` | (U6) `page up` | (CCW) `scroll up` |
+
+### Configuration 3
+| Keys | | | Encoder |
+| - | - | - | - |
+| (U1) `ctrl+z` | (U2) `ctrl+y` | (U3) `alt->e->x` | (CW) `ctrl+tab` |
+| (U4) `v` | (U5) `j` | (U6) `p` | (CCW) `ctrl+shift+tab` |
+
 
 ## Pinout
-
-- BUTTON 1: P16
-- BUTTON 2: P17
-- BUTTON 3: P11
-- BUTTON R: P33
-- ENCODER A: P31
-- ENCODER B: P30
-- LED: P34
+- BUTTON U1: P1.1
+- BUTTON U2: P1.7
+- BUTTON U3: P1.6
+- BUTTON U4: P1.5
+- BUTTON U5: P1.4
+- BUTTON U6: P3.2
+- BUTTON R: V33
+- ENCODER A: P3.1
+- ENCODER B: P3.0
+- LED: P3.4
 
 ## Additional resources
 

@@ -9,5 +9,5 @@
 
 
 // NeoPixel configuration
-#define NEO_COUNT           3          // number of pixels in the string
+#define NEO_COUNT           6          // number of pixels in the string
 #define NEO_GRB                      // type of pixel: NEO_GRB or NEO_RGB

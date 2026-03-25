@@ -7,14 +7,17 @@
 // ============================================================================
 
 static enum led_keyboard_mode_t led_mode_s = LED_LOOP;
-static int color_hue_s[3] = {0, 0, 0}; // hue value: 0..191 color map
+static int color_hue_s[6] = {0, 0, 0, 0, 0, 0}; // hue value: 0..191 color map
 static int curretn_key_s = -1;         // current press key
 
-void led_set_color_hue(uint8_t led0, uint8_t led1, uint8_t led2)
+void led_set_color_hue(uint8_t led0, uint8_t led1, uint8_t led2, uint8_t led3, uint8_t led4, uint8_t led5)
 {
   color_hue_s[0] = led0;
   color_hue_s[1] = led1;
   color_hue_s[2] = led2;
+  color_hue_s[3] = led3;
+  color_hue_s[4] = led4;
+  color_hue_s[5] = led5;
 }
 
 void led_set_mode(enum led_keyboard_mode_t mode)
@@ -26,6 +29,9 @@ void led_set_mode(enum led_keyboard_mode_t mode)
     color_hue_s[0] = NEO_RED;
     color_hue_s[1] = NEO_YEL;
     color_hue_s[2] = NEO_GREEN;
+    color_hue_s[3] = NEO_CYAN;
+    color_hue_s[4] = NEO_BLUE;
+    color_hue_s[5] = NEO_MAG;
     break;
   }
 }
@@ -40,7 +46,7 @@ void led_update()
 {
   if (led_mode_s == LED_LOOP)
   {
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < 6; i++)
     {
       color_hue_s[i] += 1;
       if (color_hue_s[i] > 191)
@@ -49,7 +55,7 @@ void led_update()
       }
     }
   }
-  for (int led = 0; led < 3; led++)
+  for (int led = 0; led < 6; led++)
   {
     if (curretn_key_s == led)
     {

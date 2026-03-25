@@ -20,7 +20,7 @@ enum led_keyboard_mode_t
 void led_set_mode(enum led_keyboard_mode_t mode);
 
 // set led color in FIX mode
-void led_set_color_hue(uint8_t led0, uint8_t led1, uint8_t led2);
+void led_set_color_hue(uint8_t led0, uint8_t led1, uint8_t led2, uint8_t led3, uint8_t led4, uint8_t led5);
 
 // update led task
 void led_update();

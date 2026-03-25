@@ -2,12 +2,15 @@
 
 #include <stdint.h>
 
-#define NUM_CONFIGURATION 5
+#define NUM_CONFIGURATION 4
 typedef enum 
 {
   BTN_1,
   BTN_2,
   BTN_3,
+  BTN_4,
+  BTN_5,
+  BTN_6,
   ENC_CW,
   ENC_CCW,
   BTN_ENC,

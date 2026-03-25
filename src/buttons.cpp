@@ -8,30 +8,45 @@
 static uint8_t pin_btn_1_s;
 static uint8_t pin_btn_2_s;
 static uint8_t pin_btn_3_s;
+static uint8_t pin_btn_4_s;
+static uint8_t pin_btn_5_s;
+static uint8_t pin_btn_6_s;
 static uint8_t pin_btn_enc_s;
 
 // Previous button states
 static bool bt1ActiveState_s = false;
 static bool bt2ActiveState_s = false;
 static bool bt3ActiveState_s = false;
+static bool bt4ActiveState_s = false;
+static bool bt5ActiveState_s = false;
+static bool bt6ActiveState_s = false;
 static bool btEncActiveState_s = false;
 
 // Current button states
 static bool bt1Active_s  = false;
 static bool bt2Active_s  = false;
 static bool bt3Active_s  = false;
+static bool bt4Active_s  = false;
+static bool bt5Active_s  = false;
+static bool bt6Active_s  = false;
 static bool btEncActive_s  = false;
 
 // Button setup
-void buttons_setup(uint8_t pin_b1, uint8_t pin_b2, uint8_t pin_b3, uint8_t pin_enc)
+void buttons_setup(uint8_t pin_b1, uint8_t pin_b2, uint8_t pin_b3, uint8_t pin_b4, uint8_t pin_b5, uint8_t pin_b6, uint8_t pin_enc)
 {
     pinMode(pin_b1, INPUT_PULLUP);
     pinMode(pin_b2, INPUT_PULLUP);
     pinMode(pin_b3, INPUT_PULLUP);
+    pinMode(pin_b4, INPUT_PULLUP);
+    pinMode(pin_b5, INPUT_PULLUP);
+    pinMode(pin_b6, INPUT_PULLUP);
     pinMode(pin_enc, INPUT_PULLUP);
     pin_btn_1_s = pin_b1;
     pin_btn_2_s = pin_b2;
     pin_btn_3_s = pin_b3;
+    pin_btn_4_s = pin_b4;
+    pin_btn_5_s = pin_b5;
+    pin_btn_6_s = pin_b6;
     pin_btn_enc_s = pin_enc;
 }
 
@@ -41,6 +56,9 @@ void buttons_update(void)
     bt1Active_s  = !digitalRead(pin_btn_1_s);
     bt2Active_s  = !digitalRead(pin_btn_2_s);
     bt3Active_s  = !digitalRead(pin_btn_3_s);
+    bt4Active_s  = !digitalRead(pin_btn_4_s);
+    bt5Active_s  = !digitalRead(pin_btn_5_s);
+    bt6Active_s  = !digitalRead(pin_btn_6_s);
     btEncActive_s  = !digitalRead(pin_btn_enc_s);
 
     if (bt1ActiveState_s != bt1Active_s)
@@ -84,6 +102,48 @@ void buttons_update(void)
         }
     }
 
+    // Button 4
+    if (bt4ActiveState_s != bt4Active_s)
+    {
+        bt4ActiveState_s = bt4Active_s;
+        if (bt4Active_s)  
+        {
+            keyboard_press_button(BTN_4, BTM_PRESS);
+        }
+        else
+        {
+            keyboard_press_button(BTN_4, BTM_RELEASE);
+        }
+    }
+
+    // Button 5
+    if (bt5ActiveState_s != bt5Active_s)
+    {
+        bt5ActiveState_s = bt5Active_s;
+        if (bt5Active_s)  
+        {
+            keyboard_press_button(BTN_5, BTM_PRESS);
+        }
+        else
+        {
+            keyboard_press_button(BTN_5, BTM_RELEASE);
+        }
+    }
+
+    // Button 6
+    if (bt6ActiveState_s != bt6Active_s)
+    {
+        bt6ActiveState_s = bt6Active_s;
+        if (bt6Active_s)  
+        {
+            keyboard_press_button(BTN_6, BTM_PRESS);
+        }
+        else
+        {
+            keyboard_press_button(BTN_6, BTM_RELEASE);
+        }
+    }
+
     // Button Encoder
     if (btEncActiveState_s != btEncActive_s)
     {
@@ -97,7 +157,7 @@ void buttons_update(void)
             keyboard_press_button(BTN_ENC, BTM_RELEASE);
         }
     }
-    if (btEncActive_s  && bt1Active_s  && bt2Active_s  && bt3Active_s)
+    if (btEncActive_s  && bt1Active_s  && bt2Active_s  && bt3Active_s && bt4Active_s  && bt5Active_s  && bt6Active_s)
     {
         // go in bootloader mode if press all buttons
         BOOT_now();

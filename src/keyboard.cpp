@@ -32,13 +32,16 @@ const button_function_t button_function_null = {
 static void set_menu_led(void)
 {
 
-  int led_index = menu_mode_s % 3;
-  int color_background = NEO_CYAN + (menu_mode_s / 3) * 32;
+  int led_index = menu_mode_s % 6;
+  int color_background = NEO_CYAN + (menu_mode_s / 6) * 32;
 
   led_set_mode(LED_FIX);
   led_set_color_hue((led_index == 0) ? NEO_RED : color_background,
                     (led_index == 1) ? NEO_RED : color_background,
-                    (led_index == 2) ? NEO_RED : color_background);
+                    (led_index == 2) ? NEO_RED : color_background,
+                    (led_index == 3) ? NEO_RED : color_background,
+                    (led_index == 4) ? NEO_RED : color_background,
+                    (led_index == 5) ? NEO_RED : color_background);
 }
 
 void keyboard_press_enc(keyboard_button_keyboard_mode_t mode)
@@ -161,7 +164,7 @@ static void keyboard_run_mouse_sequence(button_mouse_t sequence, keyboard_button
 
 void keyboard_press_button(keyboard_button_t button, keyboard_button_keyboard_mode_t mode)
 {
-  if (button >= BTN_1 && button <= BTN_3)
+  if (button >= BTN_1 && button <= BTN_6)
   {
     if (mode == BTM_PRESS)
     {
